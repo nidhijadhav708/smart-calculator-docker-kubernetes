@@ -1,0 +1,31 @@
+
+services:
+  frontend:
+    build:
+      context: ./smartcalc-frontend
+      dockerfile: Dockerfile
+    image: smartcalc-frontend:1.0
+    container_name: smartcalc-frontend
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+    networks:
+      - smartcalc-network
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./smartcalc-backend
+      dockerfile: Dockerfile
+    image: smartcalc-backend:1.0
+    container_name: smartcalc-backend
+    expose:
+      - "8080"
+    networks:
+      - smartcalc-network
+    restart: unless-stopped
+
+networks:
+  smartcalc-network:
+    driver: bridge

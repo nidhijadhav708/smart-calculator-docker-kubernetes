@@ -1,0 +1,33 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smartcalc-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: smartcalc-backend
+  template:
+    metadata:
+      labels:
+        app: smartcalc-backend
+    spec:
+      containers:
+        - name: backend
+          image: 16jadhav/smartcalc:BE
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: smartcalc-backend-service
+spec:
+  type: ClusterIP
+  selector:
+    app: smartcalc-backend
+  ports:
+    - port: 8080
+      targetPort: 8080

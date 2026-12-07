@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>SmartCalc | Calculator</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="SmartCalc home">
+        <span class="brand-mark" aria-hidden="true">∑</span>
+        <span>Smart<span class="brand-accent">Calc</span></span>
+      </a>
+      <span class="status-pill"><span class="status-dot"></span> Java API calculator</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">FAST · SIMPLE · PRECISE</p>
+      <h1>Numbers, <span>made simple.</span></h1>
+      <p class="hero-copy">A clean calculator UI powered by a Java backend.</p>
+    </section>
+
+    <section class="calculator-card" aria-labelledby="calculator-title">
+      <div class="card-heading">
+        <div>
+          <p class="eyebrow">SMARTCALC WORKSPACE</p>
+          <h2 id="calculator-title">Calculate something</h2>
+        </div>
+        <span class="sparkle" aria-hidden="true">✳</span>
+      </div>
+
+      <form id="calculator-form">
+        <div class="fields-grid">
+          <label class="field">
+            <span>First number</span>
+            <input id="first-number" name="firstNumber" type="number" step="any"
+                   inputmode="decimal" placeholder="e.g. 24" required>
+          </label>
+          <label class="field">
+            <span>Second number</span>
+            <input id="second-number" name="secondNumber" type="number" step="any"
+                   inputmode="decimal" placeholder="e.g. 6" required>
+          </label>
+        </div>
+
+        <fieldset class="operation-fieldset">
+          <legend>Choose an operation</legend>
+          <div class="operation-grid">
+            <label class="operation-option">
+              <input type="radio" name="operation" value="ADD" checked>
+              <span class="operation-tile"><strong>+</strong><small>Add</small></span>
+            </label>
+            <label class="operation-option">
+              <input type="radio" name="operation" value="SUBTRACT">
+              <span class="operation-tile"><strong>−</strong><small>Subtract</small></span>
+            </label>
+            <label class="operation-option">
+              <input type="radio" name="operation" value="MULTIPLY">
+              <span class="operation-tile"><strong>×</strong><small>Multiply</small></span>
+            </label>
+            <label class="operation-option">
+              <input type="radio" name="operation" value="DIVIDE">
+              <span class="operation-tile"><strong>÷</strong><small>Divide</small></span>
+            </label>
+            <label class="operation-option">
+              <input type="radio" name="operation" value="PERCENTAGE">
+              <span class="operation-tile"><strong>%</strong><small>Percent</small></span>
+            </label>
+          </div>
+          <p class="hint">Percentage calculates the first number as a percentage of the second number.</p>
+        </fieldset>
+
+        <button class="calculate-button" id="calculate-button" type="submit">
+          <span>Calculate result</span><span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <section class="result-panel" aria-live="polite" aria-atomic="true">
+        <div class="result-label">RESULT</div>
+        <div id="result-value" class="result-value">—</div>
+        <p id="result-message" class="result-message">Enter your numbers and choose an operation.</p>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span>SmartCalc classroom demo</span>
+      <span>Frontend: HTML · CSS · JavaScript · Nginx</span>
+    </footer>
+  </main>
+</body>
+</html>
